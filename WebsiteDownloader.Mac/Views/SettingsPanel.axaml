@@ -1,0 +1,203 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WebsiteDownloader.Mac.ViewModels"
+             x:Class="WebsiteDownloader.Mac.Views.SettingsPanel"
+             x:DataType="vm:MainWindowViewModel">
+
+    <Border Background="White"
+            CornerRadius="12"
+            Padding="24"
+            BorderBrush="#E0E0E0"
+            BorderThickness="1">
+
+        <DockPanel>
+            <!-- Header -->
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,16" ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="Settings"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1"
+                        Content="X"
+                        Command="{Binding CloseSettingsCommand}"
+                        HorizontalAlignment="Right"
+                        Height="28" Width="28"
+                        FontSize="14"
+                        CornerRadius="14"
+                        Background="#E0E0E0" />
+            </Grid>
+
+            <!-- Scrollable Settings Content -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Margin="0,0,0,16">
+                <StackPanel Spacing="16">
+
+                    <!-- Download Settings Section -->
+                    <Border Background="#F8F9FA" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Download Settings"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#1976D2" />
+
+                            <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="User Agent:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SettingsUserAgent}" FontSize="12" Padding="6,4" Margin="0,4" />
+
+                                <CheckBox Grid.Row="1" Grid.ColumnSpan="2" Content="Convert links for offline viewing"
+                                          IsChecked="{Binding SettingsConvertLinks}" FontSize="12" Margin="0,4" />
+
+                                <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Content="Adjust file extensions (.html)"
+                                          IsChecked="{Binding SettingsAdjustExtensions}" FontSize="12" Margin="0,4" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Max depth (0=unlimited):" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding SettingsMaxDepth}"
+                                               Minimum="0" Maximum="100" FontSize="12" Margin="0,4" />
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Wait between requests (sec):" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding SettingsWaitBetweenRequests}"
+                                               Minimum="0" Maximum="300" FontSize="12" Margin="0,4" />
+
+                                <TextBlock Grid.Row="5" Grid.Column="0" Text="Rate limit:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding SettingsRateLimit}"
+                                         Watermark="e.g. 200k, 1m (empty=unlimited)" FontSize="12" Padding="6,4" Margin="0,4" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Resume Mode Section -->
+                    <Border Background="#F8F9FA" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Resume / Skip Mode"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#1976D2" />
+
+                            <ComboBox SelectedIndex="{Binding SettingsResumeMode}"
+                                      FontSize="12" MinWidth="300">
+                                <ComboBoxItem Content="Re-download everything (overwrite)" />
+                                <ComboBoxItem Content="Continue interrupted file (-c)" />
+                                <ComboBoxItem Content="Skip up-to-date files (-N, recommended)" />
+                                <ComboBoxItem Content="Skip all existing files (-nc)" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Connection Settings Section -->
+                    <Border Background="#F8F9FA" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Connection"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#1976D2" />
+
+                            <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Connection timeout (sec):" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <NumericUpDown Grid.Row="0" Grid.Column="1" Value="{Binding SettingsConnectionTimeout}"
+                                               Minimum="5" Maximum="300" FontSize="12" Margin="0,4" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Read timeout (sec):" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding SettingsReadTimeout}"
+                                               Minimum="10" Maximum="600" FontSize="12" Margin="0,4" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Retry attempts:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding SettingsRetryCount}"
+                                               Minimum="0" Maximum="20" FontSize="12" Margin="0,4" />
+                            </Grid>
+
+                            <CheckBox Content="Ignore SSL certificate errors"
+                                      IsChecked="{Binding SettingsIgnoreSsl}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Download Behavior Section -->
+                    <Border Background="#F8F9FA" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Download Behavior"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#1976D2" />
+
+                            <CheckBox Content="Randomize wait time"
+                                      IsChecked="{Binding SettingsRandomWait}" FontSize="12" />
+                            <CheckBox Content="Use server-suggested file names (Content-Disposition)"
+                                      IsChecked="{Binding SettingsContentDisposition}" FontSize="12" />
+
+                            <Grid ColumnDefinitions="160,*">
+                                <TextBlock Grid.Column="0" Text="Folder structure:" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,0" />
+                                <ComboBox Grid.Column="1" SelectedIndex="{Binding SettingsDirectoryStructure}" FontSize="12">
+                                    <ComboBoxItem Content="Mirror site structure (default)" />
+                                    <ComboBoxItem Content="Flat - all files in one folder" />
+                                    <ComboBoxItem Content="Always create full hierarchy" />
+                                </ComboBox>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Filters Section -->
+                    <Border Background="#F8F9FA" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Filters"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#1976D2" />
+
+                            <CheckBox Content="Stay within start URL's folder (-np)"
+                                      IsChecked="{Binding SettingsNoParent}" FontSize="12" />
+                            <CheckBox Content="Allow following links to other hosts (-H)"
+                                      IsChecked="{Binding SettingsSpanHosts}" FontSize="12" />
+
+                            <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Allowed domains:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SettingsDomains}"
+                                         Watermark="comma-separated" FontSize="12" Padding="6,4" Margin="0,4" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Accept types:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding SettingsAcceptTypes}"
+                                         Watermark="e.g. pdf,jpg,png" FontSize="12" Padding="6,4" Margin="0,4" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Reject types:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding SettingsRejectTypes}"
+                                         Watermark="e.g. zip,exe,iso" FontSize="12" Padding="6,4" Margin="0,4" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Include dirs:" VerticalAlignment="Center" FontSize="12" Margin="0,4" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding SettingsIncludeDirs}"
+                                         Watermark="e.g. /blog,/docs" FontSize="12" Padding="6,4" Margin="0,4" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Post-download Section -->
+                    <Border Background="#F8F9FA" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Post-download"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#1976D2" />
+
+                            <CheckBox Content="Create ZIP archive after download"
+                                      IsChecked="{Binding SettingsExportToZip}" FontSize="12" />
+                            <CheckBox Content="Delete original folder after ZIP"
+                                      IsChecked="{Binding SettingsDeleteAfterZip}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer Buttons -->
+            <StackPanel DockPanel.Dock="Bottom"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Content="Reset to Defaults"
+                        Command="{Binding ResetSettingsCommand}"
+                        Height="32" Padding="16,4"
+                        FontSize="12"
+                        CornerRadius="6"
+                        Background="#E0E0E0"
+                        Margin="0,0,8,0" />
+                <Button Content="Save and Close"
+                        Command="{Binding CloseSettingsCommand}"
+                        Height="32" Padding="16,4"
+                        FontSize="12" FontWeight="SemiBold"
+                        CornerRadius="6"
+                        Background="#1976D2"
+                        Foreground="White" />
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

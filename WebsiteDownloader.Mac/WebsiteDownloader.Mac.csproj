@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <RootNamespace>WebsiteDownloader.Mac</RootNamespace>
+    <AssemblyName>WebsiteDownloader.Mac</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- Link shared files from the Windows project -->
+  <ItemGroup>
+    <!-- Models -->
+    <Compile Include="..\WebsiteDownloader\Models\AppSettings.cs" Link="Shared\Models\AppSettings.cs" />
+    <Compile Include="..\WebsiteDownloader\Models\DownloadHistory.cs" Link="Shared\Models\DownloadHistory.cs" />
+    <Compile Include="..\WebsiteDownloader\Models\DownloadQueue.cs" Link="Shared\Models\DownloadQueue.cs" />
+
+    <!-- Services (platform-independent) -->
+    <Compile Include="..\WebsiteDownloader\Services\IWebsiteDownloader.cs" Link="Shared\Services\IWebsiteDownloader.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\IAppLogger.cs" Link="Shared\Services\IAppLogger.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\FileAppLogger.cs" Link="Shared\Services\FileAppLogger.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\NullLogger.cs" Link="Shared\Services\NullLogger.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\DownloadEngine.cs" Link="Shared\Services\DownloadEngine.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\ResumeMode.cs" Link="Shared\Services\ResumeMode.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\DirectoryStructure.cs" Link="Shared\Services\DirectoryStructure.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\BandwidthScheduler.cs" Link="Shared\Services\BandwidthScheduler.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\WgetDownloader.cs" Link="Shared\Services\WgetDownloader.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\PlaywrightDownloader.cs" Link="Shared\Services\PlaywrightDownloader.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\SizeEstimator.cs" Link="Shared\Services\SizeEstimator.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\MultiThreadedDownloader.cs" Link="Shared\Services\MultiThreadedDownloader.cs" />
+    <Compile Include="..\WebsiteDownloader\Services\UpdateChecker.cs" Link="Shared\Services\UpdateChecker.cs" />
+
+    <!-- Helpers -->
+    <Compile Include="..\WebsiteDownloader\Helpers\ValidationPatterns.cs" Link="Shared\Helpers\ValidationPatterns.cs" />
+    <Compile Include="..\WebsiteDownloader\Helpers\ZipHelper.cs" Link="Shared\Helpers\ZipHelper.cs" />
+
+    <!-- Resources -->
+    <Compile Include="..\WebsiteDownloader\Resources\Strings.cs" Link="Shared\Resources\Strings.cs" />
+    <Compile Include="..\WebsiteDownloader\AppConstants.cs" Link="Shared\AppConstants.cs" />
+  </ItemGroup>
+
+</Project>
